@@ -10,7 +10,7 @@
 #define HEIGHT 128
 #define MAX_ITER 50
 
-__attribute__((noinline)) int mandelbrot(unsigned char* img)
+int mandelbrot(unsigned char* img)
 {
    int i, j;
    int row_count[HEIGHT];
