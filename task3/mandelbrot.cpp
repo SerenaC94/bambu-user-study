@@ -10,15 +10,16 @@
 #define HEIGHT 128
 #define MAX_ITER 50
 
-int mandelbrot(unsigned char* img)
+__attribute__((noinline)) int mandelbrot(unsigned char* img)
 {
    int i, j;
-   int count = 0;
+   int row_count[HEIGHT];
 
-    for(j = 0; j < HEIGHT; j++)
-    {
-        for(i = 0; i < WIDTH; i++)
-        {
+      for(j = 0; j < HEIGHT; j++)
+      {
+         int count = 0;
+         for(i = 0; i < WIDTH; i++)
+         {
             int x_0 = -int2fixed(2) + ((((3 << 20) * i / WIDTH)) << 8);
             int y_0 = -int2fixed(1) + ((((2 << 20) * j / HEIGHT)) << 8);
 
@@ -44,6 +45,13 @@ int mandelbrot(unsigned char* img)
             // update image
             img[i + j * WIDTH] = colour;
          }
-    }
+         row_count[j] = count;
+      }
+
+   int count = 0;
+   for(j = 0; j < HEIGHT; j++)
+   {
+      count += row_count[j];
+   }
    return count;
 }
